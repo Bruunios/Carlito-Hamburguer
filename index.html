@@ -3,297 +3,363 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Carlito Hamburguer — Sabor Irresistível! Os melhores hambúrgueres artesanais da cidade. Peça já o seu!">
+  <meta name="description" content="Carlito Hamburguer — Sabor Irresistível! Hambúrgueres artesanais na Vila Sofia, São Paulo. Peça pelo WhatsApp.">
+  <meta name="theme-color" content="#0d0d0d">
   <title>Carlito Hamburguer — Sabor Irresistível!</title>
-  <link rel="icon" type="image/png" href="foto/logo.png">
+
+  <meta property="og:title" content="Carlito Hamburguer — Sabor Irresistível!">
+  <meta property="og:description" content="Hambúrgueres artesanais feitos na hora. Peça pelo WhatsApp.">
+  <meta property="og:image" content="foto/hero_burger.webp">
+
+  <link rel="icon" type="image/png" href="foto/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@400;500;700&family=Oswald:wght@500;600;700&family=Sacramento&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="foto/hero_burger.webp">
   <link rel="stylesheet" href="style.css">
+  <script>
+    // Esconde o hero até a animação começar (evita "piscar"). Se falhar, mostra em 3s.
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.documentElement.classList.add('anim');
+      setTimeout(function () { if (!window.__animReady) document.documentElement.classList.remove('anim'); }, 3000);
+    }
+  </script>
 </head>
 <body>
 
+  <div class="grain" aria-hidden="true"></div>
+  <div class="scroll-progress" aria-hidden="true"></div>
+
   <!-- ===== NAVBAR ===== -->
-  <nav class="navbar" id="navbar">
-    <div class="container">
-      <a href="#inicio"><img src="foto/logo2.png" alt="Carlito Hamburguer" class="navbar-logo" id="navbar-logo"></a>
-      <ul class="nav-links" id="nav-links">
-        <li><a href="#inicio">Início</a></li>
-        <li><a href="#cardapio">Cardápio</a></li>
-        <li><a href="#especiais">Especiais</a></li>
-        <li><a href="#sobre">Sobre</a></li>
-        <li><a href="#contato">Contato</a></li>
-        <li><a href="#contato" class="nav-cta"><span>Peça Agora</span></a></li>
-      </ul>
-      <button class="menu-toggle" id="menu-toggle" aria-label="Abrir menu">☰</button>
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="#inicio" class="nav-logo-link" aria-label="Carlito Hamburguer - início">
+        <img src="foto/logo2.webp" alt="Carlito Hamburguer" class="navbar-logo" width="600" height="385">
+      </a>
+      <nav class="nav-menu" id="nav-menu" aria-label="Principal">
+        <ul class="nav-links">
+          <li><a href="#inicio">Início</a></li>
+          <li><a href="#cardapio">Cardápio</a></li>
+          <li><a href="#especiais">Especiais</a></li>
+          <li><a href="#sobre">Sobre</a></li>
+          <li><a href="#contato">Contato</a></li>
+        </ul>
+        <a href="https://api.whatsapp.com/send?phone=5511932399613&text=Ol%C3%A1%20Carlito,%20gostaria%20de%20fazer%20um%20pedido." target="_blank" rel="noopener" class="btn-primary btn-sm magnetic">Peça agora</a>
+      </nav>
+      <button class="menu-toggle" id="menu-toggle" aria-label="Abrir menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
     </div>
-  </nav>
+  </header>
 
-  <!-- ===== HERO ===== -->
-  <section class="hero" id="inicio">
-    <div class="hero-bg"></div>
-    <div class="container">
-      <div class="hero-content">
-        <span class="hero-badge">🔥 Sabor Irresistível</span>
-        <h1>
-          <span class="script">Carlito</span>
-          Hamburguer Artesanal
+  <main>
+    <!-- ===== HERO ===== -->
+    <section class="hero" id="inicio">
+      <div class="hero-media" aria-hidden="true">
+        <img src="foto/hero_burger.webp" alt="" class="hero-img">
+      </div>
+      <canvas class="embers" aria-hidden="true"></canvas>
+      <div class="hero-overlay" aria-hidden="true"></div>
+
+      <div class="container hero-content">
+        <span class="hero-badge" data-hero>Hamburgueria artesanal • Vila Sofia, SP</span>
+        <h1 class="hero-title" aria-label="Carlito Hamburguer">
+          <span class="script" data-hero aria-hidden="true">Sabor Irresistível</span>
+          <span class="line" aria-hidden="true"><span class="split">CARLITO</span></span>
+          <span class="line" aria-hidden="true"><span class="split gold">HAMBURGUER</span></span>
         </h1>
-        <p class="hero-desc">Hambúrgueres feitos com ingredientes selecionados, carne bovina de primeira e aquele sabor que conquista desde a primeira mordida.</p>
-        <div class="hero-price">
+        <p class="hero-desc" data-hero>Carne bovina de primeira, pão brioche e ingredientes frescos. Feito na hora, do jeito que você gosta.</p>
+        <div class="hero-actions" data-hero>
+          <a href="https://api.whatsapp.com/send?phone=5511932399613&text=Ol%C3%A1%20Carlito,%20gostaria%20de%20fazer%20um%20pedido." target="_blank" rel="noopener" class="btn-primary magnetic">
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.7-.7 2-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3ZM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 1 1 12 21.8Zm0-21.6A11.8 11.8 0 0 0 1.9 18L.2 24l6.1-1.6A11.8 11.8 0 1 0 12 .2Z"/></svg>
+            Pedir no WhatsApp
+          </a>
+          <a href="#cardapio" class="btn-secondary">Ver cardápio <span class="arrow">→</span></a>
+        </div>
+        <div class="hero-price" data-hero>
           <span class="price-tag">A partir de R$ 25,90</span>
-          <span class="price-label">Combo Completo</span>
-        </div>
-        <div class="hero-actions">
-          <a href="#contato" class="btn-primary">🛒 Peça Agora</a>
-          <a href="#cardapio" class="btn-secondary">Ver Cardápio →</a>
+          <span class="price-label">Combo completo</span>
         </div>
       </div>
-      <div class="hero-image">
-        <img src="foto/hero_burger.png" alt="Hambúrguer artesanal Carlito">
-        <span class="float-element float-1">🌶️</span>
-        <span class="float-element float-2">🥬</span>
-        <span class="float-element float-3">🍅</span>
-      </div>
-    </div>
-  </section>
 
-  <!-- ===== CARDÁPIO ===== -->
-  <section class="menu-section" id="cardapio">
-    <div class="container">
-      <div class="section-header reveal">
-        <h4>Nosso Cardápio</h4>
-        <h2>Escolha seu Favorito</h2>
-        <p>Cada hambúrguer é preparado na hora com ingredientes frescos e muito amor.</p>
-        <div class="section-divider"></div>
-      </div>
+      <a href="#cardapio" class="scroll-hint" aria-label="Rolar para o cardápio" data-hero>
+        <span>Role</span><span class="scroll-line"></span>
+      </a>
+    </section>
 
-      <div class="menu-tabs reveal">
-        <button class="menu-tab active" data-category="todos">Todos</button>
-        <button class="menu-tab" data-category="burgers">Burgers</button>
-        <button class="menu-tab" data-category="combos">Combos</button>
-        <button class="menu-tab" data-category="acompanhamentos">Acompanhamentos</button>
-      </div>
-
-      <div class="menu-grid">
-        <!-- Card 1 -->
-        <div class="menu-card" data-category="burgers">
-          <div class="menu-card-image-wrapper">
-            <img src="foto/hero_burger.png" alt="Carlito Clássico" class="menu-card-image">
-            <span class="menu-card-price">R$ 28,90</span>
-          </div>
-          <div class="menu-card-body">
-            <h3>Carlito Clássico</h3>
-            <p>Pão brioche, 180g de carne bovina, queijo cheddar, alface, tomate, cebola roxa e molho especial.</p>
-          </div>
-        </div>
-
-        <!-- Card 2 -->
-        <div class="menu-card" data-category="burgers">
-          <div class="menu-card-image-wrapper">
-            <img src="foto/smash_burger.png" alt="Smash Duplo" class="menu-card-image">
-            <span class="menu-card-price">R$ 32,90</span>
-          </div>
-          <div class="menu-card-body">
-            <h3>Smash Duplo</h3>
-            <p>Dois smash burgers crocantes, queijo americano derretido, cebola caramelizada e molho da casa.</p>
-          </div>
-        </div>
-
-        <!-- Card 3 -->
-        <div class="menu-card" data-category="burgers">
-          <div class="menu-card-image-wrapper">
-            <img src="foto/bacon_burger.png" alt="Bacon Monster" class="menu-card-image">
-            <span class="menu-card-price">R$ 34,90</span>
-          </div>
-          <div class="menu-card-body">
-            <h3>Bacon Monster</h3>
-            <p>Pão gergelim, 200g de carne, bacon crocante, cheddar, picles e molho barbecue defumado.</p>
-          </div>
-        </div>
-
-        <!-- Card 4 -->
-        <div class="menu-card" data-category="burgers">
-          <div class="menu-card-image-wrapper">
-            <img src="foto/veggie_burger.png" alt="Veggie Carlito" class="menu-card-image">
-            <span class="menu-card-price">R$ 29,90</span>
-          </div>
-          <div class="menu-card-body">
-            <h3>Veggie Carlito</h3>
-            <p>Hambúrguer de grão-de-bico, guacamole, rúcula, tomate seco e maionese de ervas.</p>
-          </div>
-        </div>
-
-        <!-- Card 5 -->
-        <div class="menu-card" data-category="combos">
-          <div class="menu-card-image-wrapper">
-            <img src="foto/combo_burger.png" alt="Combo Carlito" class="menu-card-image">
-            <span class="menu-card-price">R$ 42,90</span>
-          </div>
-          <div class="menu-card-body">
-            <h3>Combo Carlito</h3>
-            <p>Carlito Clássico + batata frita crocante + refrigerante 350ml. O combo perfeito!</p>
-          </div>
-        </div>
-
-        <!-- Card 6 -->
-        <div class="menu-card" data-category="combos">
-          <div class="menu-card-image-wrapper">
-            <img src="foto/smash_burger.png" alt="Combo Duplo" class="menu-card-image">
-            <span class="menu-card-price">R$ 49,90</span>
-          </div>
-          <div class="menu-card-body">
-            <h3>Combo Smash Duplo</h3>
-            <p>Smash Duplo + batata rústica com cheddar + milkshake 400ml. Para os famintos!</p>
-          </div>
-        </div>
-
-        <!-- Card 7 -->
-        <div class="menu-card" data-category="acompanhamentos">
-          <div class="menu-card-image-wrapper">
-            <img src="foto/fries_special.png" alt="Batata Loaded" class="menu-card-image">
-            <span class="menu-card-price">R$ 19,90</span>
-          </div>
-          <div class="menu-card-body">
-            <h3>Batata Loaded</h3>
-            <p>Batata frita crocante coberta com cheddar cremoso, bacon em cubos e cebolinha.</p>
-          </div>
-        </div>
-
-        <!-- Card 8 -->
-        <div class="menu-card" data-category="acompanhamentos">
-          <div class="menu-card-image-wrapper">
-            <img src="foto/fries_special.png" alt="Onion Rings" class="menu-card-image">
-            <span class="menu-card-price">R$ 16,90</span>
-          </div>
-          <div class="menu-card-body">
-            <h3>Onion Rings</h3>
-            <p>Anéis de cebola empanados e crocantes com molho ranch artesanal.</p>
-          </div>
-        </div>
+    <!-- ===== MARQUEE ===== -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>Smash</span><i>★</i><span>Bacon</span><i>★</i><span>Cheddar</span><i>★</i><span>Artesanal</span><i>★</i><span>Feito na hora</span><i>★</i><span>Delivery</span><i>★</i>
+        <span>Smash</span><i>★</i><span>Bacon</span><i>★</i><span>Cheddar</span><i>★</i><span>Artesanal</span><i>★</i><span>Feito na hora</span><i>★</i><span>Delivery</span><i>★</i>
       </div>
     </div>
-  </section>
 
-  <!-- ===== ESPECIAIS ===== -->
-  <section class="specials-section" id="especiais">
-    <div class="container">
-      <div class="section-header reveal">
-        <h4>Experimente Também</h4>
-        <h2>Acompanhamentos Irresistíveis</h2>
-        <p>Complemente seu pedido com nossas opções especiais.</p>
-        <div class="section-divider"></div>
+    <!-- ===== CARDÁPIO ===== -->
+    <section class="menu-section" id="cardapio">
+      <div class="container">
+        <div class="section-header">
+          <h4 data-reveal>Nosso cardápio</h4>
+          <h2 data-reveal>Escolha seu <span class="script-inline">favorito</span></h2>
+          <p data-reveal>Cada hambúrguer é preparado na hora com ingredientes frescos e muito capricho.</p>
+        </div>
+
+        <div class="menu-tabs" role="tablist" data-reveal>
+          <button class="menu-tab active" data-category="todos" role="tab" aria-selected="true">Todos</button>
+          <button class="menu-tab" data-category="burgers" role="tab" aria-selected="false">Burgers</button>
+          <button class="menu-tab" data-category="combos" role="tab" aria-selected="false">Combos</button>
+          <button class="menu-tab" data-category="acompanhamentos" role="tab" aria-selected="false">Acompanhamentos</button>
+        </div>
+
+        <div class="menu-grid">
+          <article class="menu-card" data-category="burgers">
+            <div class="menu-card-image-wrapper">
+              <img src="foto/hero_burger.webp" alt="Carlito Clássico" class="menu-card-image" loading="lazy">
+              <span class="menu-card-price">R$ 28,90</span>
+            </div>
+            <div class="menu-card-body">
+              <h3>Carlito Clássico</h3>
+              <p>Pão brioche, 180g de carne bovina, queijo cheddar, alface, tomate, cebola roxa e molho especial.</p>
+              <a class="btn-add" data-order="Carlito Clássico" target="_blank" rel="noopener">Pedir <span>+</span></a>
+            </div>
+          </article>
+
+          <article class="menu-card" data-category="burgers">
+            <div class="menu-card-image-wrapper">
+              <img src="foto/smash_burger.webp" alt="Smash Duplo" class="menu-card-image" loading="lazy">
+              <span class="menu-card-price">R$ 32,90</span>
+            </div>
+            <div class="menu-card-body">
+              <h3>Smash Duplo</h3>
+              <p>Dois smash burgers crocantes, queijo americano derretido, cebola caramelizada e molho da casa.</p>
+              <a class="btn-add" data-order="Smash Duplo" target="_blank" rel="noopener">Pedir <span>+</span></a>
+            </div>
+          </article>
+
+          <article class="menu-card" data-category="burgers">
+            <div class="menu-card-image-wrapper">
+              <img src="foto/bacon_burger.webp" alt="Bacon Monster" class="menu-card-image" loading="lazy">
+              <span class="menu-card-price">R$ 34,90</span>
+            </div>
+            <div class="menu-card-body">
+              <h3>Bacon Monster</h3>
+              <p>Pão gergelim, 200g de carne, bacon crocante, cheddar, picles e molho barbecue defumado.</p>
+              <a class="btn-add" data-order="Bacon Monster" target="_blank" rel="noopener">Pedir <span>+</span></a>
+            </div>
+          </article>
+
+          <article class="menu-card" data-category="burgers">
+            <div class="menu-card-image-wrapper">
+              <img src="foto/veggie_burger.webp" alt="Veggie Carlito" class="menu-card-image" loading="lazy">
+              <span class="menu-card-price">R$ 29,90</span>
+            </div>
+            <div class="menu-card-body">
+              <h3>Veggie Carlito</h3>
+              <p>Hambúrguer de grão-de-bico, guacamole, rúcula, tomate seco e maionese de ervas.</p>
+              <a class="btn-add" data-order="Veggie Carlito" target="_blank" rel="noopener">Pedir <span>+</span></a>
+            </div>
+          </article>
+
+          <article class="menu-card" data-category="combos">
+            <div class="menu-card-image-wrapper">
+              <img src="foto/combo_burger.webp" alt="Combo Carlito" class="menu-card-image" loading="lazy">
+              <span class="menu-card-price">R$ 42,90</span>
+            </div>
+            <div class="menu-card-body">
+              <h3>Combo Carlito</h3>
+              <p>Carlito Clássico + batata frita crocante + refrigerante 350ml. O combo perfeito!</p>
+              <a class="btn-add" data-order="Combo Carlito" target="_blank" rel="noopener">Pedir <span>+</span></a>
+            </div>
+          </article>
+
+          <article class="menu-card" data-category="combos">
+            <div class="menu-card-image-wrapper">
+              <img src="foto/smash_burger.webp" alt="Combo Smash Duplo" class="menu-card-image" loading="lazy">
+              <span class="menu-card-price">R$ 49,90</span>
+            </div>
+            <div class="menu-card-body">
+              <h3>Combo Smash Duplo</h3>
+              <p>Smash Duplo + batata rústica com cheddar + milkshake 400ml. Para os famintos!</p>
+              <a class="btn-add" data-order="Combo Smash Duplo" target="_blank" rel="noopener">Pedir <span>+</span></a>
+            </div>
+          </article>
+
+          <article class="menu-card" data-category="acompanhamentos">
+            <div class="menu-card-image-wrapper">
+              <img src="foto/fries_special.webp" alt="Batata Loaded" class="menu-card-image" loading="lazy">
+              <span class="menu-card-price">R$ 19,90</span>
+            </div>
+            <div class="menu-card-body">
+              <h3>Batata Loaded</h3>
+              <p>Batata frita crocante coberta com cheddar cremoso, bacon em cubos e cebolinha.</p>
+              <a class="btn-add" data-order="Batata Loaded" target="_blank" rel="noopener">Pedir <span>+</span></a>
+            </div>
+          </article>
+
+          <article class="menu-card" data-category="acompanhamentos">
+            <div class="menu-card-image-wrapper">
+              <img src="foto/fries_special.webp" alt="Onion Rings" class="menu-card-image" loading="lazy">
+              <span class="menu-card-price">R$ 16,90</span>
+            </div>
+            <div class="menu-card-body">
+              <h3>Onion Rings</h3>
+              <p>Anéis de cebola empanados e crocantes com molho ranch artesanal.</p>
+              <a class="btn-add" data-order="Onion Rings" target="_blank" rel="noopener">Pedir <span>+</span></a>
+            </div>
+          </article>
+        </div>
       </div>
+    </section>
 
-      <div class="specials-grid">
-        <div class="special-card reveal">
-          <img src="foto/fries_special.png" alt="Batata Carlito">
-          <div>
-            <h3>Batata Carlito</h3>
-            <p>Batata frita sequinha com tempero especial da casa</p>
-            <span class="price">R$ 14,90</span>
-          </div>
+    <!-- ===== DESTAQUE (imagem expande com a rolagem) ===== -->
+    <section class="feature" aria-label="Destaque da casa">
+      <div class="feature-pin">
+        <div class="feature-media">
+          <img src="foto/bacon_burger.webp" alt="Bacon Monster" loading="lazy">
+          <div class="feature-shade"></div>
         </div>
-        <div class="special-card reveal">
-          <img src="foto/combo_burger.png" alt="Combo Família">
-          <div>
-            <h3>Combo Família</h3>
-            <p>4 burgers + 2 batatas grandes + 4 bebidas</p>
-            <span class="price">R$ 149,90</span>
-          </div>
-        </div>
-        <div class="special-card reveal">
-          <img src="foto/milkshake.png" alt="Milkshake">
-          <div>
-            <h3>Milkshakes</h3>
-            <p>Chocolate, morango, baunilha ou Ovomaltine</p>
-            <span class="price">A partir de R$ 15,90</span>
-          </div>
+        <div class="feature-text container">
+          <span class="feature-kicker">O mais pedido da casa</span>
+          <h2 class="feature-title">Bacon<br>Monster</h2>
+          <p class="feature-desc">200g de carne, bacon crocante, cheddar, picles e barbecue defumado.</p>
+          <a class="btn-primary magnetic" data-order="Bacon Monster" target="_blank" rel="noopener">Quero esse — R$ 34,90</a>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- ===== SOBRE / LOCALIZAÇÃO ===== -->
-  <section class="about-section" id="sobre">
-    <div class="container">
-      <div class="about-grid">
-        <div class="about-image reveal">
-          <img src="foto/hero_burger.png" alt="Ambiente Carlito Hamburguer">
+    <!-- ===== ESPECIAIS ===== -->
+    <section class="specials-section" id="especiais">
+      <div class="container">
+        <div class="section-header">
+          <h4 data-reveal>Experimente também</h4>
+          <h2 data-reveal>Para acompanhar</h2>
+          <p data-reveal>Complete seu pedido com as nossas opções especiais.</p>
+        </div>
+
+        <div class="specials-grid">
+          <article class="special-card" data-reveal>
+            <div class="special-img"><img src="foto/fries_special.webp" alt="Batata Carlito" loading="lazy"></div>
+            <div class="special-body">
+              <h3>Batata Carlito</h3>
+              <p>Batata frita sequinha com o tempero especial da casa.</p>
+              <span class="price">R$ 14,90</span>
+            </div>
+          </article>
+          <article class="special-card" data-reveal>
+            <div class="special-img"><img src="foto/combo_burger.webp" alt="Combo Família" loading="lazy"></div>
+            <div class="special-body">
+              <h3>Combo Família</h3>
+              <p>4 burgers + 2 batatas grandes + 4 bebidas.</p>
+              <span class="price">R$ 149,90</span>
+            </div>
+          </article>
+          <article class="special-card" data-reveal>
+            <div class="special-img"><img src="foto/milkshake.webp" alt="Milkshake" loading="lazy"></div>
+            <div class="special-body">
+              <h3>Milkshakes</h3>
+              <p>Chocolate, morango, baunilha ou Ovomaltine.</p>
+              <span class="price">A partir de R$ 15,90</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== SOBRE ===== -->
+    <section class="about-section" id="sobre">
+      <div class="container about-grid">
+        <div class="about-image" data-reveal>
+          <img src="foto/hero_burger.webp" alt="Hambúrguer artesanal Carlito" loading="lazy">
         </div>
         <div class="about-content">
-          <h4 class="reveal" style="color: var(--gold); font-family: var(--font-heading); font-size: 0.85rem; letter-spacing: 4px; margin-bottom: 12px;">NOSSA HISTÓRIA</h4>
-          <h2 class="reveal">
-            <span class="script-text">Sabor que Conquista</span>
-            Tradição & Qualidade
-          </h2>
-          <p class="reveal">Nascemos da paixão por hambúrgueres artesanais de verdade. Cada receita é desenvolvida com carinho, usando ingredientes frescos e selecionados diariamente.</p>
-          <p class="reveal">Nosso compromisso é entregar o melhor sabor em cada mordida, com um atendimento que faz você se sentir em casa.</p>
+          <h4 class="eyebrow" data-reveal>Nossa história</h4>
+          <h2 data-reveal><span class="script-text">Sabor que conquista</span>Tradição &amp; qualidade</h2>
+          <p data-reveal>Nascemos da paixão por hambúrgueres artesanais de verdade. Cada receita é desenvolvida com carinho, usando ingredientes frescos e selecionados todos os dias.</p>
+          <p data-reveal>Nosso compromisso é entregar o melhor sabor em cada mordida, com um atendimento que faz você se sentir em casa.</p>
 
-          <div class="info-cards">
-            <div class="info-card reveal">
-              <div class="icon">📍</div>
-              <h4>Endereço</h4>
-              <a href="https://www.google.com/maps/place/R.+S%C3%B3crates,+520+-+Vila+Sofia,+S%C3%A3o+Paulo+-+SP,+04671-071/@-23.6592199,-46.6916494,17z/data=!3m1!4b1!4m6!3m5!1s0x94ce50419acad94f:0x4a69810ccb0871a0!8m2!3d-23.6592199!4d-46.6916494!16s%2Fg%2F11nnkn44pc?entry=ttu&g_ep=EgoyMDI2MDQxNS4wIKXMDSoASAFQAw%3D%3D" target="_blank" style="color: var(--text-muted); text-decoration: none;"><p>R. Sócrates, 520<br>Vila Sofia, São Paulo - SP</p></a>
-            </div>
-            <div class="info-card reveal">
-              <div class="icon">🕐</div>
-              <h4>Horários</h4>
-              <p>Seg a Qui e Dom<br>11h às 23h<br>Sex e Sáb<br>11h às 00h</p>
-            </div>
-            <div class="info-card reveal">
-              <div class="icon">📞</div>
-              <h4>Telefone</h4>
-              <a href="tel:+5511932399613" style="color: var(--text-muted); text-decoration: none;"><p>(11) 93239-9613</p></a>
-            </div>
+          <div class="stats">
+            <div class="stat" data-reveal><span class="stat-num"><span data-count="40">0</span><small>min</small></span><span class="stat-label">tempo médio de entrega</span></div>
+            <div class="stat" data-reveal><span class="stat-num"><span data-count="5">0</span><small>km</small></span><span class="stat-label">de delivery grátis</span></div>
+            <div class="stat" data-reveal><span class="stat-num"><span data-count="100">0</span><small>%</small></span><span class="stat-label">artesanal</span></div>
           </div>
         </div>
       </div>
-    </div>
-  </section>
 
-  <!-- ===== CONTATO / PEDIDO ===== -->
-  <section class="contact-section" id="contato">
-    <div class="container">
-      <div class="contact-grid">
-        <div class="contact-content">
-          <h4 class="reveal" style="color: var(--gold); font-family: var(--font-heading); font-size: 0.85rem; letter-spacing: 4px; margin-bottom: 12px;">FAÇA SEU PEDIDO</h4>
-          <h2 class="reveal">Peça sem Sair de Casa</h2>
-          <p class="reveal">Nosso delivery é rápido e prático! Faça seu pedido pelo WhatsApp ou acompanhe nossas novidades no Instagram.</p>
-          <div class="contact-buttons reveal">
-            <a href="https://api.whatsapp.com/send?phone=5511932399613&text=Ol%C3%A1%20Carlito,%20gostaria%20de%20fazer%20um%20pedido." target="_blank" class="btn-whatsapp">📱 WhatsApp</a>
-            <a href="https://www.instagram.com/carlitohamburguer/" target="_blank" class="btn-instagram">📸 Instagram</a>
+      <div class="container info-cards">
+        <a class="info-card" data-reveal href="https://www.google.com/maps/place/R.+S%C3%B3crates,+520+-+Vila+Sofia,+S%C3%A3o+Paulo+-+SP,+04671-071/@-23.6592199,-46.6916494,17z/data=!3m1!4b1!4m6!3m5!1s0x94ce50419acad94f:0x4a69810ccb0871a0!8m2!3d-23.6592199!4d-46.6916494!16s%2Fg%2F11nnkn44pc" target="_blank" rel="noopener">
+          <svg class="info-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+          <h4>Endereço</h4>
+          <p>R. Sócrates, 520<br>Vila Sofia, São Paulo - SP</p>
+          <span class="info-link">Abrir no mapa →</span>
+        </a>
+        <div class="info-card" data-reveal>
+          <svg class="info-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          <h4>Horários</h4>
+          <p>Seg a Qui e Dom: 11h às 23h<br>Sex e Sáb: 11h às 00h</p>
+          <span class="open-status" id="open-status"></span>
+        </div>
+        <a class="info-card" data-reveal href="tel:+5511932399613">
+          <svg class="info-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2Z"/></svg>
+          <h4>Telefone</h4>
+          <p>(11) 93239-9613</p>
+          <span class="info-link">Ligar agora →</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- ===== CONTATO ===== -->
+    <section class="contact-section" id="contato">
+      <div class="container">
+        <div class="contact-box">
+          <img src="foto/combo_burger.webp" alt="" class="contact-bg" aria-hidden="true" loading="lazy">
+          <div class="contact-inner">
+            <h4 class="eyebrow" data-reveal>Faça seu pedido</h4>
+            <h2 class="contact-title">
+              <span class="line"><span class="split-contact">Bateu a fome?</span></span>
+              <span class="line"><span class="split-contact gold">A gente resolve.</span></span>
+            </h2>
+            <p data-reveal>Delivery rápido e prático. Peça pelo WhatsApp ou acompanhe as novidades no Instagram.</p>
+            <div class="contact-buttons" data-reveal>
+              <a href="https://api.whatsapp.com/send?phone=5511932399613&text=Ol%C3%A1%20Carlito,%20gostaria%20de%20fazer%20um%20pedido." target="_blank" rel="noopener" class="btn-whatsapp magnetic">
+                <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.7-.7 2-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3ZM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 1 1 12 21.8Zm0-21.6A11.8 11.8 0 0 0 1.9 18L.2 24l6.1-1.6A11.8 11.8 0 1 0 12 .2Z"/></svg>
+                WhatsApp
+              </a>
+              <a href="https://www.instagram.com/carlitohamburguer/" target="_blank" rel="noopener" class="btn-instagram magnetic">
+                <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.2c3.2 0 3.6 0 4.8.1 1.2.1 1.8.2 2.2.4.6.2 1 .5 1.4.9.4.4.7.8.9 1.4.2.4.4 1.1.4 2.2.1 1.3.1 1.7.1 4.8s0 3.6-.1 4.8c-.1 1.2-.2 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.2-1.1.4-2.2.4-1.3.1-1.7.1-4.8.1s-3.6 0-4.8-.1c-1.2-.1-1.8-.2-2.2-.4-.6-.2-1-.5-1.4-.9-.4-.4-.7-.8-.9-1.4-.2-.4-.4-1.1-.4-2.2C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8c.1-1.2.2-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.2 1.1-.4 2.2-.4C8.4 2.2 8.8 2.2 12 2.2Zm0 4.7a5.1 5.1 0 1 0 0 10.2 5.1 5.1 0 0 0 0-10.2Zm0 8.5a3.3 3.3 0 1 1 0-6.7 3.3 3.3 0 0 1 0 6.7Zm5.3-9.9a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4Z"/></svg>
+                Instagram
+              </a>
+            </div>
           </div>
         </div>
-        <div class="about-image reveal">
-          <img src="foto/bacon_burger.png" alt="Peça pelo delivery" style="border-radius: 24px;">
-        </div>
-      </div>
 
-      <div class="features-row">
-        <div class="feature-item reveal">
-          <div class="icon">🚚</div>
-          <h3>Delivery Grátis</h3>
-          <p>Entregas grátis em um raio de 5km do restaurante.</p>
-        </div>
-        <div class="feature-item reveal">
-          <div class="icon">⏱️</div>
-          <h3>Entrega Rápida</h3>
-          <p>Seu pedido chega em até 40 minutos, quentinho!</p>
-        </div>
-        <div class="feature-item reveal">
-          <div class="icon">⭐</div>
-          <h3>Qualidade Premium</h3>
-          <p>Ingredientes frescos selecionados todos os dias.</p>
+        <div class="features-row">
+          <div class="feature-item" data-reveal>
+            <svg class="info-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 3h15v13H1zM16 8h4l3 3v5h-7"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+            <h3>Delivery grátis</h3>
+            <p>Entregas grátis em um raio de 5km do restaurante.</p>
+          </div>
+          <div class="feature-item" data-reveal>
+            <svg class="info-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M9 2h6"/></svg>
+            <h3>Entrega rápida</h3>
+            <p>Seu pedido chega em até 40 minutos, quentinho!</p>
+          </div>
+          <div class="feature-item" data-reveal>
+            <svg class="info-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1Z"/></svg>
+            <h3>Qualidade premium</h3>
+            <p>Ingredientes frescos selecionados todos os dias.</p>
+          </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
+  </main>
 
   <!-- ===== FOOTER ===== -->
   <footer class="footer">
     <div class="container">
       <div class="footer-top">
         <div class="footer-brand">
-          <img src="foto/logo2.png" alt="Carlito Hamburguer" class="footer-logo">
-          <p>Sabor irresistível em cada mordida. Hambúrgueres artesanais feitos com amor e dedicação.</p>
+          <img src="foto/logo2.webp" alt="Carlito Hamburguer" class="footer-logo" loading="lazy">
+          <p>Sabor irresistível em cada mordida. Hambúrgueres artesanais feitos com capricho.</p>
         </div>
         <div class="footer-col">
           <h4>Navegação</h4>
@@ -308,8 +374,8 @@
           <h4>Contato</h4>
           <ul>
             <li><a href="tel:+5511932399613">(11) 93239-9613</a></li>
-            <li><a href="https://api.whatsapp.com/send?phone=5511932399613&text=Ol%C3%A1%20Carlito,%20gostaria%20de%20fazer%20um%20pedido." target="_blank">WhatsApp</a></li>
-            <li><a href="https://www.google.com/maps/place/R.+S%C3%B3crates,+520+-+Vila+Sofia,+S%C3%A3o+Paulo+-+SP,+04671-071/@-23.6592199,-46.6916494,17z/data=!3m1!4b1!4m6!3m5!1s0x94ce50419acad94f:0x4a69810ccb0871a0!8m2!3d-23.6592199!4d-46.6916494!16s%2Fg%2F11nnkn44pc?entry=ttu&g_ep=EgoyMDI2MDQxNS4wIKXMDSoASAFQAw%3D%3D" target="_blank">R. Sócrates, 520 — Vila Sofia</a></li>
+            <li><a href="https://api.whatsapp.com/send?phone=5511932399613&text=Ol%C3%A1%20Carlito,%20gostaria%20de%20fazer%20um%20pedido." target="_blank" rel="noopener">WhatsApp</a></li>
+            <li><a href="https://www.instagram.com/carlitohamburguer/" target="_blank" rel="noopener">Instagram</a></li>
           </ul>
         </div>
         <div class="footer-col">
@@ -320,17 +386,23 @@
           </ul>
         </div>
       </div>
-      <div class="footer-divider"></div>
       <div class="footer-bottom">
         <p>© 2026 Carlito Hamburguer. Todos os direitos reservados.</p>
-        <div class="social-links">
-          <a href="https://www.instagram.com/carlitohamburguer/" target="_blank" class="social-link" aria-label="Instagram">📸</a>
-          <a href="https://api.whatsapp.com/send?phone=5511932399613&text=Ol%C3%A1%20Carlito,%20gostaria%20de%20fazer%20um%20pedido." target="_blank" class="social-link" aria-label="WhatsApp">📱</a>
-        </div>
+        <a href="#inicio" class="back-top">Voltar ao topo ↑</a>
       </div>
     </div>
   </footer>
 
-  <script src="script.js"></script>
+  <!-- Botão flutuante de pedido -->
+  <a href="https://api.whatsapp.com/send?phone=5511932399613&text=Ol%C3%A1%20Carlito,%20gostaria%20de%20fazer%20um%20pedido." target="_blank" rel="noopener" class="float-order" aria-label="Pedir pelo WhatsApp">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.7-.7 2-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3ZM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 1 1 12 21.8Zm0-21.6A11.8 11.8 0 0 0 1.9 18L.2 24l6.1-1.6A11.8 11.8 0 1 0 12 .2Z"/></svg>
+    <span>Pedir agora</span>
+  </a>
+
+  <script src="js/vendor/gsap.min.js" defer></script>
+  <script src="js/vendor/ScrollTrigger.min.js" defer></script>
+  <script src="js/vendor/SplitText.min.js" defer></script>
+  <script src="js/vendor/lenis.min.js" defer></script>
+  <script src="script.js" defer></script>
 </body>
 </html>
