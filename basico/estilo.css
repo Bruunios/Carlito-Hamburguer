@@ -1,0 +1,35 @@
+/* Carlito Hamburguer: plano Básico */
+@font-face{font-family:'Oswald';font-weight:600;font-display:swap;src:url('fonts/oswald-latin-600-normal.woff2') format('woff2')}
+@font-face{font-family:'Oswald';font-weight:700;font-display:swap;src:url('fonts/oswald-latin-700-normal.woff2') format('woff2')}
+@font-face{font-family:'DM Sans';font-weight:400;font-display:swap;src:url('fonts/dm-sans-latin-400-normal.woff2') format('woff2')}
+@font-face{font-family:'DM Sans';font-weight:700;font-display:swap;src:url('fonts/dm-sans-latin-700-normal.woff2') format('woff2')}
+
+* { box-sizing: border-box; margin: 0; }
+body { background: #14100d; color: #f5f1ea; font: 1.0625rem/1.6 'DM Sans', sans-serif; }
+img { max-width: 100%; height: auto; display: block; }
+a { color: #e8c97a; text-underline-offset: 4px; }
+:focus-visible { outline: 3px solid #e8c97a; outline-offset: 3px; }
+header, main > section, footer { width: min(1080px, 100% - 40px); margin-inline: auto; }
+header { display: flex; justify-content: space-between; align-items: center; padding: 16px 0; }
+header img { width: 100px; }
+.bt { background: #c62828; color: #fff; padding: 12px 22px; border-radius: 8px; font-weight: 700; text-decoration: none; }
+h1, h2, h3 { font-family: Oswald, sans-serif; line-height: 1.1; text-wrap: balance; }
+h1 { font-size: clamp(2.500rem, 6vw, 4.200rem); }
+h2 { font-size: 2rem; margin-bottom: 10px; }
+.abre { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; padding: 20px 0 60px; }
+.abre img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 12px; }
+.abre p { margin-top: 16px; font-size: 1.12rem; }
+.tel a { font: 700 1.900rem Oswald, sans-serif; display: block; }
+.cardapio { padding: 50px 0; border-top: 1px solid #4a3f35; }
+.grupos { columns: 2; column-gap: 60px; }
+.grupo { break-inside: avoid; padding-top: 18px; }
+h3 { color: #e8c97a; font-size: 1.500rem; }
+ul { list-style: none; padding: 0; }
+li { padding: 14px 0; border-bottom: 1px solid #362d26; }
+li div { display: flex; justify-content: space-between; gap: 16px; font-size: 1.12rem; }
+li b { white-space: nowrap; }
+li p { color: #cfc6ba; font-size: 1rem; }
+.info { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; padding: 50px 0; border-top: 1px solid #4a3f35; }
+.info p + p { margin-top: 8px; }
+footer { padding: 24px 0 40px; border-top: 1px solid #362d26; color: #cfc6ba; }
+@media (max-width: 760px) { .abre, .info { grid-template-columns: minmax(0, 1fr); } .abre { gap: 26px; } .abre img { aspect-ratio: 4/3; object-position: 50% 62%; } .grupos { columns: 1; } }
