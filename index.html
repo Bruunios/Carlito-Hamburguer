@@ -3,6 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Segurança: só carrega código e arquivos das origens permitidas -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; media-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="description" content="Carlito Hamburguer — Sabor Irresistível! Hambúrgueres artesanais na Vila Sofia, São Paulo. Peça pelo WhatsApp.">
   <meta name="theme-color" content="#0d0d0d">
   <title>Carlito Hamburguer — Sabor Irresistível!</title>
@@ -17,13 +20,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@400;500;700&family=Oswald:wght@500;600;700&family=Sacramento&display=swap" rel="stylesheet">
   <link rel="preload" as="image" href="foto/hero_burger.webp">
   <link rel="stylesheet" href="style.css">
-  <script>
-    // Esconde o hero até a animação começar (evita "piscar"). Se falhar, mostra em 3s.
-    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      document.documentElement.classList.add('anim');
-      setTimeout(function () { if (!window.__animReady) document.documentElement.classList.remove('anim'); }, 3000);
-    }
-  </script>
+  <script src="js/inicio.js"></script>
 </head>
 <body>
 
