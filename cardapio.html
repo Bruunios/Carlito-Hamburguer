@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Cardápio | Carlito Hamburguer</title>
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="robots" content="noindex">
+  <meta name="description" content="Burgers, combos, acompanhamentos e milkshakes do Carlito, com preço. Monte sua sacola e peça pelo WhatsApp.">
+  <meta name="theme-color" content="#0d0d0d">
+  <meta property="og:title" content="Cardápio | Carlito Hamburguer">
+  <meta property="og:description" content="Burgers, combos, acompanhamentos e milkshakes do Carlito, com preço. Monte sua sacola e peça pelo WhatsApp.">
+  <meta property="og:image" content="https://bruunios.github.io/Carlito-Hamburguer/foto/hero_burger.webp">
+  <link rel="icon" type="image/png" href="foto/favicon.png">
+  <link rel="preload" as="font" type="font/woff2" href="fonts/oswald-latin-700-normal.woff2" crossorigin>
+  
+  <link rel="stylesheet" href="css/fontes.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/completo.css">
+  <script src="js/inicio.js"></script>
+</head>
+<body class="p-cardapio">
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<div class="grain" aria-hidden="true"></div>
+<div class="scroll-progress" aria-hidden="true"></div>
+<header class="navbar" id="navbar">
+  <div class="container nav-inner">
+    <a href="index.html" class="nav-logo-link" aria-label="Carlito Hamburguer, início"><img src="foto/logo2.webp" alt="" class="navbar-logo" width="600" height="385"></a>
+    <nav class="nav-menu" id="nav-menu" aria-label="Principal"><ul class="nav-links"><li><a href="index.html">Início</a></li><li><a href="cardapio.html" class=active aria-current=page>Cardápio</a></li><li><a href="casa.html">A casa</a></li><li><a href="entrega.html">Entrega e contato</a></li></ul></nav>
+    <div class="nav-acoes">
+      <button class="btn-sacola" type="button" data-abrir-sacola aria-label="Abrir sacola"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8h12l1 13H5L6 8Z"/><path d="M9 10V6a3 3 0 0 1 6 0v4"/></svg><span class="sacola-txt">Sacola</span><b class="sacola-num" hidden>0</b></button>
+      <button class="menu-toggle" id="menu-toggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav-menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+<main id="conteudo">
+
+<header class="topo"><div class="container"><h1>Cardápio</h1><p>Toque na foto para tirar um ingrediente ou deixar uma observação.</p></div></header>
+<div class="filtro-barra"><div class="container filtro"><div class="menu-tabs" role="group" aria-label="Filtrar cardápio"><button class="menu-tab active" type="button" data-category="todos" aria-pressed="true">Tudo</button><button class="menu-tab" type="button" data-category="burgers" aria-pressed="false">Burgers</button><button class="menu-tab" type="button" data-category="combos" aria-pressed="false">Combos</button><button class="menu-tab" type="button" data-category="acompanhamentos" aria-pressed="false">Batatas, onion rings e milkshake</button></div><label class="busca"><span class="so-leitor">Buscar no cardápio</span><input type="search" id="busca" placeholder="Buscar: bacon, cheddar…" autocomplete="off"></label></div></div>
+<div class="container cardapio"><section class="grupo" id="burgers" data-grupo="burgers"><div class="grupo-cab"><h2>Burgers</h2><p>Feitos na hora, do jeito que você gosta.</p></div><div class="menu-grid"><article class="menu-card" data-category="burgers" data-busca="carlito clássico pão brioche, 180g de carne bovina, queijo cheddar, alface, tomate, cebola roxa e molho especial.">
+  <button class="card-foto" type="button" data-ver="classico" aria-label="Ver detalhes: Carlito Clássico"><img src="foto/hero_burger.webp" alt="Carlito Clássico" width="1400" height="1400" loading="lazy"></button>
+  <div class="menu-card-body">
+    <h3>Carlito Clássico</h3>
+    <p>Pão brioche, 180g de carne bovina, queijo cheddar, alface, tomate, cebola roxa e molho especial.</p>
+    <div class="card-pe"><strong class="card-preco">R$&nbsp;28,90</strong><button class="btn-add" type="button" data-add="classico" aria-label="Adicionar Carlito Clássico à sacola">Adicionar <span aria-hidden="true">+</span></button></div>
+  </div>
+</article><article class="menu-card" data-category="burgers" data-busca="smash duplo dois smash burgers crocantes, queijo americano derretido, cebola caramelizada e molho da casa.">
+  <button class="card-foto" type="button" data-ver="smash" aria-label="Ver detalhes: Smash Duplo"><img src="foto/smash_burger.webp" alt="Smash Duplo" width="900" height="900" loading="lazy"></button>
+  <div class="menu-card-body">
+    <h3>Smash Duplo</h3>
+    <p>Dois smash burgers crocantes, queijo americano derretido, cebola caramelizada e molho da casa.</p>
+    <div class="card-pe"><strong class="card-preco">R$&nbsp;32,90</strong><button class="btn-add" type="button" data-add="smash" aria-label="Adicionar Smash Duplo à sacola">Adicionar <span aria-hidden="true">+</span></button></div>
+  </div>
+</article><article class="menu-card" data-category="burgers" data-busca="bacon monster pão com gergelim, 200g de carne, bacon crocante, cheddar, picles e molho barbecue defumado.">
+  <button class="card-foto" type="button" data-ver="bacon" aria-label="Ver detalhes: Bacon Monster"><img src="foto/bacon_burger.webp" alt="Bacon Monster" width="1400" height="1400" loading="lazy"></button>
+  <div class="menu-card-body">
+    <h3>Bacon Monster</h3>
+    <p>Pão com gergelim, 200g de carne, bacon crocante, cheddar, picles e molho barbecue defumado.</p>
+    <div class="card-pe"><strong class="card-preco">R$&nbsp;34,90</strong><button class="btn-add" type="button" data-add="bacon" aria-label="Adicionar Bacon Monster à sacola">Adicionar <span aria-hidden="true">+</span></button></div>
+  </div>
+</article><article class="menu-card" data-category="burgers" data-busca="veggie carlito hambúrguer de grão-de-bico, guacamole, rúcula, tomate seco e maionese de ervas.">
+  <button class="card-foto" type="button" data-ver="veggie" aria-label="Ver detalhes: Veggie Carlito"><img src="foto/veggie_burger.webp" alt="Veggie Carlito" width="900" height="900" loading="lazy"></button>
+  <div class="menu-card-body">
+    <h3>Veggie Carlito</h3>
+    <p>Hambúrguer de grão-de-bico, guacamole, rúcula, tomate seco e maionese de ervas.</p>
+    <div class="card-pe"><strong class="card-preco">R$&nbsp;29,90</strong><button class="btn-add" type="button" data-add="veggie" aria-label="Adicionar Veggie Carlito à sacola">Adicionar <span aria-hidden="true">+</span></button></div>
+  </div>
+</article></div></section><section class="grupo" id="combos" data-grupo="combos"><div class="grupo-cab"><h2>Combos</h2><p>O burger já com batata e bebida.</p></div><div class="menu-grid"><article class="menu-card" data-category="combos" data-busca="combo carlito carlito clássico, batata frita crocante e refrigerante de 350ml.">
+  <button class="card-foto" type="button" data-ver="combo-carlito" aria-label="Ver detalhes: Combo Carlito"><img src="foto/combo_burger.webp" alt="Combo Carlito" width="900" height="900" loading="lazy"></button>
+  <div class="menu-card-body">
+    <h3>Combo Carlito</h3>
+    <p>Carlito Clássico, batata frita crocante e refrigerante de 350ml.</p>
+    <div class="card-pe"><strong class="card-preco">R$&nbsp;42,90</strong><button class="btn-add" type="button" data-add="combo-carlito" aria-label="Adicionar Combo Carlito à sacola">Adicionar <span aria-hidden="true">+</span></button></div>
+  </div>
+</article><article class="menu-card" data-category="combos" data-busca="combo smash duplo smash duplo, batata rústica com cheddar e milkshake de 400ml.">
+  <button class="card-foto" type="button" data-ver="combo-smash" aria-label="Ver detalhes: Combo Smash Duplo"><span class="junta n2"><img src="foto/smash_burger.webp" alt="Combo Smash Duplo" width="900" height="900" loading="lazy"><img src="foto/milkshake.webp" alt="" width="900" height="900" loading="lazy"></span></button>
+  <div class="menu-card-body">
+    <h3>Combo Smash Duplo</h3>
+    <p>Smash Duplo, batata rústica com cheddar e milkshake de 400ml.</p>
+    <div class="card-pe"><strong class="card-preco">R$&nbsp;49,90</strong><button class="btn-add" type="button" data-add="combo-smash" aria-label="Adicionar Combo Smash Duplo à sacola">Adicionar <span aria-hidden="true">+</span></button></div>
+  </div>
+</article><article class="menu-card" data-category="combos" data-busca="combo família 4 burgers, 2 batatas grandes e 4 bebidas. conte nas observações quais burgers você quer.">
+  <button class="card-foto" type="button" data-ver="combo-familia" aria-label="Ver detalhes: Combo Família"><span class="junta n3"><img src="foto/hero_burger.webp" alt="Combo Família" width="1400" height="1400" loading="lazy"><img src="foto/fries_special.webp" alt="" width="900" height="900" loading="lazy"><img src="foto/combo_burger.webp" alt="" width="900" height="900" loading="lazy"></span></button>
+  <div class="menu-card-body">
+    <h3>Combo Família</h3>
+    <p>4 burgers, 2 batatas grandes e 4 bebidas. Conte nas observações quais burgers você quer.</p>
+    <div class="card-pe"><strong class="card-preco">R$&nbsp;149,90</strong><button class="btn-add" type="button" data-add="combo-familia" aria-label="Adicionar Combo Família à sacola">Adicionar <span aria-hidden="true">+</span></button></div>
+  </div>
+</article></div></section><section class="grupo" id="acompanhamentos" data-grupo="acompanhamentos"><div class="grupo-cab"><h2>Batatas, onion rings e milkshake</h2><p>Para dividir. Ou não.</p></div><div class="menu-grid"><article class="menu-card" data-category="acompanhamentos" data-busca="batata carlito batata frita sequinha com o tempero especial da casa.">
+  <button class="card-foto" type="button" data-ver="batata" aria-label="Ver detalhes: Batata Carlito"><img src="foto/combo_burger.webp" alt="Batata Carlito" width="900" height="900" loading="lazy" class=fritas></button>
+  <div class="menu-card-body">
+    <h3>Batata Carlito</h3>
+    <p>Batata frita sequinha com o tempero especial da casa.</p>
+    <div class="card-pe"><strong class="card-preco">R$&nbsp;14,90</strong><button class="btn-add" type="button" data-add="batata" aria-label="Adicionar Batata Carlito à sacola">Adicionar <span aria-hidden="true">+</span></button></div>
+  </div>
+</article><article class="menu-card" data-category="acompanhamentos" data-busca="batata loaded batata frita crocante coberta com cheddar cremoso, bacon em cubos e cebolinha.">
+  <button class="card-foto" type="button" data-ver="loaded" aria-label="Ver detalhes: Batata Loaded"><img src="foto/fries_special.webp" alt="Batata Loaded" width="900" height="900" loading="lazy"></button>
+  <div class="menu-card-body">
+    <h3>Batata Loaded</h3>
+    <p>Batata frita crocante coberta com cheddar cremoso, bacon em cubos e cebolinha.</p>
+    <div class="card-pe"><strong class="card-preco">R$&nbsp;19,90</strong><button class="btn-add" type="button" data-add="loaded" aria-label="Adicionar Batata Loaded à sacola">Adicionar <span aria-hidden="true">+</span></button></div>
+  </div>
+</article><article class="menu-card" data-category="acompanhamentos" data-busca="onion rings anéis de cebola empanados e crocantes, com molho ranch artesanal.">
+  <button class="card-foto" type="button" data-ver="onion" aria-label="Ver detalhes: Onion Rings"><svg class="aneis" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Desenho de onion rings"><rect width="400" height="300" fill="#1b130d"/><path d="M0 215h400v85H0Z" fill="#120c08"/><ellipse cx="200" cy="246" rx="172" ry="30" fill="#2c221b"/><ellipse cx="200" cy="241" rx="150" ry="22" fill="#3a2d23"/><g fill="none"><g transform="rotate(-8 112 205)"><ellipse cx="112" cy="212" rx="56" ry="34" stroke="#6d370e" stroke-width="25"/><ellipse cx="112" cy="205" rx="56" ry="34" stroke="#c67a28" stroke-width="24"/><ellipse cx="112" cy="205" rx="59" ry="37" stroke="#e6a548" stroke-width="13" stroke-dasharray="9 5 3 7 14 6" stroke-linecap="butt"/><ellipse cx="112" cy="205" rx="45" ry="24" stroke="#f3dcae" stroke-width="3" opacity=".8"/></g><g transform="rotate(9 284 208)"><ellipse cx="284" cy="215" rx="58" ry="33" stroke="#6d370e" stroke-width="25"/><ellipse cx="284" cy="208" rx="58" ry="33" stroke="#c67a28" stroke-width="24"/><ellipse cx="284" cy="208" rx="61" ry="36" stroke="#e6a548" stroke-width="13" stroke-dasharray="9 5 3 7 14 6" stroke-linecap="butt"/><ellipse cx="284" cy="208" rx="47" ry="23" stroke="#f3dcae" stroke-width="3" opacity=".8"/></g><g transform="rotate(0 200 214)"><ellipse cx="200" cy="221" rx="60" ry="32" stroke="#6d370e" stroke-width="25"/><ellipse cx="200" cy="214" rx="60" ry="32" stroke="#c67a28" stroke-width="24"/><ellipse cx="200" cy="214" rx="63" ry="35" stroke="#e6a548" stroke-width="13" stroke-dasharray="9 5 3 7 14 6" stroke-linecap="butt"/><ellipse cx="200" cy="214" rx="49" ry="22" stroke="#f3dcae" stroke-width="3" opacity=".8"/></g><g transform="rotate(-14 158 152)"><ellipse cx="158" cy="159" rx="52" ry="36" stroke="#6d370e" stroke-width="25"/><ellipse cx="158" cy="152" rx="52" ry="36" stroke="#c67a28" stroke-width="24"/><ellipse cx="158" cy="152" rx="55" ry="39" stroke="#e6a548" stroke-width="13" stroke-dasharray="9 5 3 7 14 6" stroke-linecap="butt"/><ellipse cx="158" cy="152" rx="41" ry="26" stroke="#f3dcae" stroke-width="3" opacity=".8"/></g><g transform="rotate(12 250 150)"><ellipse cx="250" cy="157" rx="50" ry="37" stroke="#6d370e" stroke-width="25"/><ellipse cx="250" cy="150" rx="50" ry="37" stroke="#c67a28" stroke-width="24"/><ellipse cx="250" cy="150" rx="53" ry="40" stroke="#e6a548" stroke-width="13" stroke-dasharray="9 5 3 7 14 6" stroke-linecap="butt"/><ellipse cx="250" cy="150" rx="39" ry="27" stroke="#f3dcae" stroke-width="3" opacity=".8"/></g><g transform="rotate(-5 204 98)"><ellipse cx="204" cy="105" rx="44" ry="34" stroke="#6d370e" stroke-width="25"/><ellipse cx="204" cy="98" rx="44" ry="34" stroke="#c67a28" stroke-width="24"/><ellipse cx="204" cy="98" rx="47" ry="37" stroke="#e6a548" stroke-width="13" stroke-dasharray="9 5 3 7 14 6" stroke-linecap="butt"/><ellipse cx="204" cy="98" rx="33" ry="24" stroke="#f3dcae" stroke-width="3" opacity=".8"/></g></g></svg></button>
+  <div class="menu-card-body">
+    <h3>Onion Rings</h3>
+    <p>Anéis de cebola empanados e crocantes, com molho ranch artesanal.</p>
+    <div class="card-pe"><strong class="card-preco">R$&nbsp;16,90</strong><button class="btn-add" type="button" data-add="onion" aria-label="Adicionar Onion Rings à sacola">Adicionar <span aria-hidden="true">+</span></button></div>
+  </div>
+</article><article class="menu-card" data-category="acompanhamentos" data-busca="milkshake escolha o sabor: chocolate, morango, baunilha ou ovomaltine.">
+  <button class="card-foto" type="button" data-ver="milkshake" aria-label="Ver detalhes: Milkshake"><img src="foto/milkshake.webp" alt="Milkshake" width="900" height="900" loading="lazy"></button>
+  <div class="menu-card-body">
+    <h3>Milkshake</h3>
+    <p>Escolha o sabor: chocolate, morango, baunilha ou Ovomaltine.</p>
+    <div class="card-pe"><strong class="card-preco"><small>a partir de </small>R$&nbsp;15,90</strong><button class="btn-add" type="button" data-add="milkshake" aria-label="Adicionar Milkshake à sacola">Adicionar <span aria-hidden="true">+</span></button></div>
+  </div>
+</article></div></section><p class="vazio" data-vazio hidden>Nada encontrado com esse nome. <button type="button" class="btn-texto" data-limpar>Ver o cardápio todo</button></p></div>
+</main>
+<footer class="footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand"><img src="foto/logo2.webp" alt="Carlito Hamburguer" class="footer-logo" width="600" height="385" loading="lazy"><p>Hambúrgueres artesanais feitos na hora, na Vila Sofia.</p></div>
+      <div class="footer-col"><h2>Páginas</h2><ul><li><a href="index.html">Início</a></li><li><a href="cardapio.html">Cardápio</a></li><li><a href="casa.html">A casa</a></li><li><a href="entrega.html">Entrega e contato</a></li></ul></div>
+      <div class="footer-col"><h2>Contato</h2><ul><li><a href="tel:+5511932399613">(11) 93239-9613</a></li><li><a href="https://wa.me/5511932399613" target="_blank" rel="noopener noreferrer">WhatsApp</a></li><li><a href="https://www.instagram.com/carlitohamburguer/" target="_blank" rel="noopener noreferrer">Instagram</a></li><li><a href="https://www.google.com/maps/search/?api=1&query=R.+S%C3%B3crates%2C+520+-+Vila+Sofia%2C+S%C3%A3o+Paulo" target="_blank" rel="noopener noreferrer">R. Sócrates, 520</a></li></ul></div>
+      <div class="footer-col"><h2>Horários</h2><ul><li>Domingo a quinta: 11h às 23h</li><li>Sexta e sábado: 11h à meia-noite</li><li class="open-status" data-status></li></ul></div>
+    </div>
+    <p class="aviso-demo">Demonstração feita por <a href="https://bruunios.com.br" target="_blank" rel="noopener noreferrer">Bruno Cicero</a>. Não é o site oficial do Carlito Hamburguer.</p>
+  </div>
+</footer>
+<button class="barra-sacola" type="button" data-abrir-sacola hidden><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8h12l1 13H5L6 8Z"/><path d="M9 10V6a3 3 0 0 1 6 0v4"/></svg><span data-barra-txt></span><strong data-barra-total></strong></button>
+
+<dialog class="gaveta" id="sacola" aria-labelledby="sacola-t">
+  <div class="gaveta-topo"><h2 id="sacola-t">Sua sacola</h2><button type="button" class="fechar" data-fechar aria-label="Fechar sacola"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div>
+  <div class="gaveta-lista" data-lista data-lenis-prevent></div>
+  <div class="gaveta-pe" data-pe hidden><p class="linha-total"><span>Total dos itens</span><strong data-total></strong></p><a class="btn-primary" href="pedido.html">Continuar o pedido</a><button type="button" class="btn-texto" data-fechar>Escolher mais itens</button></div>
+</dialog>
+<dialog class="detalhe" id="detalhe" aria-labelledby="det-nome">
+  <button type="button" class="fechar" data-fechar aria-label="Fechar detalhes"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
+  <div class="det-foto" data-det-foto></div>
+  <form class="det-corpo" method="dialog" data-det-form data-lenis-prevent>
+    <h2 id="det-nome"></h2><p data-det-desc></p>
+    <fieldset data-det-opcoes hidden><legend>Sabor do milkshake</legend><div class="opcoes"></div></fieldset>
+    <label for="det-obs">Alguma observação?</label><input id="det-obs" maxlength="100" autocomplete="off" placeholder="Ex.: sem cebola">
+    <div class="det-pe"><div class="qtd"><button type="button" data-q="-1" aria-label="Diminuir quantidade">−</button><output data-det-qtd>1</output><button type="button" data-q="1" aria-label="Aumentar quantidade">+</button></div><button class="btn-primary" type="submit">Adicionar <span data-det-total></span></button></div>
+  </form>
+</dialog>
+<div class="aviso" role="status" aria-live="polite"></div>
+<script src="js/vendor/gsap.min.js" defer></script>
+<script src="js/vendor/ScrollTrigger.min.js" defer></script>
+<script src="js/vendor/SplitText.min.js" defer></script>
+<script src="js/vendor/lenis.min.js" defer></script>
+<script src="js/cardapio-dados.js" defer></script>
+<script src="js/site.js" defer></script>
+<script src="js/sacola.js" defer></script>
+</body>
+</html>

@@ -1,36 +1,29 @@
-// ===== CARLITO HAMBURGUER — INTERAÇÕES E ANIMAÇÕES =====
+// ===== CARLITO COMPLETO: animações, menu, horário e cardápio =====
 // Bibliotecas: GSAP + ScrollTrigger + SplitText + Lenis (pasta js/vendor)
 
 const root = document.documentElement;
 const navbar = document.getElementById('navbar');
 const navMenu = document.getElementById('nav-menu');
 const menuToggle = document.getElementById('menu-toggle');
-const floatBtn = document.querySelector('.float-order');
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 const hasGSAP = typeof window.gsap !== 'undefined' && typeof window.ScrollTrigger !== 'undefined';
-const WHATS = '5511932399613';
 let lenis = null;
 
-/* ---------- Links de pedido por item (WhatsApp) ---------- */
-document.querySelectorAll('[data-order]').forEach(el => {
-  const msg = `Olá Carlito, gostaria de pedir: ${el.dataset.order}`;
-  el.href = `https://api.whatsapp.com/send?phone=${WHATS}&text=${encodeURIComponent(msg)}`;
-});
-
-/* ---------- Aberto / fechado agora (horário de São Paulo) ---------- */
-(function openStatus() {
-  const el = document.getElementById('open-status');
-  if (!el) return;
+/* ---------- Aberto ou fechado agora (horário de São Paulo) ---------- */
+(function horario() {
   try {
-    const parts = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Sao_Paulo', weekday: 'short', hour: 'numeric', hourCycle: 'h23' }).formatToParts(new Date());
-    const day = parts.find(p => p.type === 'weekday').value; // Sun, Mon...
-    const hour = parseInt(parts.find(p => p.type === 'hour').value, 10);
-    const close = (day === 'Fri' || day === 'Sat') ? 24 : 23;
-    const open = hour >= 11 && hour < close;
-    el.textContent = open ? 'Aberto agora' : 'Fechado agora';
-    el.classList.add(open ? 'open' : 'closed');
-  } catch (e) { el.remove(); }
+    const p = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Sao_Paulo', weekday: 'short', hour: 'numeric', hourCycle: 'h23' }).formatToParts(new Date());
+    const dia = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(p.find(x => x.type === 'weekday').value);
+    const hora = parseInt(p.find(x => x.type === 'hour').value, 10);
+    const fecha = dia > 4 ? 24 : 23;
+    const aberto = hora >= 11 && hora < fecha;
+    document.querySelectorAll('[data-status]').forEach(el => {
+      el.textContent = aberto ? `Aberto agora, até ${fecha === 24 ? 'meia-noite' : '23h'}` : hora < 11 ? 'Fechado agora, abre hoje às 11h' : 'Fechado agora, abre amanhã às 11h';
+      el.classList.add(aberto ? 'open' : 'closed');
+    });
+    document.querySelectorAll(`[data-dia="${dia}"]`).forEach(tr => tr.classList.add('hoje'));
+  } catch (e) {}
 })();
 
 /* ---------- Menu mobile ---------- */
@@ -51,7 +44,7 @@ navMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
 function scrollToTarget(sel) {
   const el = document.querySelector(sel);
   if (!el) return;
-  if (lenis) lenis.scrollTo(el, { offset: sel === '#inicio' ? 0 : -70, duration: 1.4 });
+  if (lenis) lenis.scrollTo(el, { offset: -120, duration: 1.4 });
   else el.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' });
 }
 document.querySelectorAll('a[href^="#"]').forEach(a => {
@@ -65,49 +58,54 @@ document.querySelectorAll('a[href^="#"]').forEach(a => {
 
 /* ---------- Navbar + botão flutuante ao rolar ---------- */
 let lastY = 0;
-const contactEl = document.getElementById('contato');
 function onScroll(y) {
   navbar.classList.toggle('scrolled', y > 40);
   navbar.classList.toggle('hidden', y > lastY && y > 500 && !navMenu.classList.contains('active'));
+  root.classList.toggle('nav-visivel', !navbar.classList.contains('hidden'));
   lastY = y;
-  const contactTop = contactEl.getBoundingClientRect().top;
-  floatBtn.classList.toggle('show', y > window.innerHeight * 0.7 && contactTop > window.innerHeight * 0.4);
 }
 
-/* ---------- Link ativo ---------- */
-const navLinks = document.querySelectorAll('.nav-links a');
-function setActive(id) {
-  navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + id));
-}
-
-/* ---------- Filtro do cardápio ---------- */
-const tabs = document.querySelectorAll('.menu-tab');
-const cards = document.querySelectorAll('.menu-card');
-tabs.forEach(tab => {
-  tab.addEventListener('click', () => {
-    if (tab.classList.contains('active')) return;
-    tabs.forEach(t => { t.classList.remove('active'); t.setAttribute('aria-selected', 'false'); });
-    tab.classList.add('active');
-    tab.setAttribute('aria-selected', 'true');
-    const cat = tab.dataset.category;
-    const show = c => cat === 'todos' || c.dataset.category === cat;
-
-    if (!hasGSAP || reduceMotion) {
-      cards.forEach(c => c.classList.toggle('is-hidden', !show(c)));
-      return;
-    }
-    gsap.to(cards, {
-      autoAlpha: 0, y: 20, duration: 0.25, ease: 'power2.in', overwrite: true,
-      onComplete: () => {
-        cards.forEach(c => c.classList.toggle('is-hidden', !show(c)));
-        const visible = [...cards].filter(show);
-        gsap.fromTo(visible, { autoAlpha: 0, y: 30, scale: 0.96 },
-          { autoAlpha: 1, y: 0, scale: 1, duration: 0.6, stagger: 0.06, ease: 'expo.out', clearProps: 'transform' });
-        ScrollTrigger.refresh();
-      }
+/* ---------- Cardápio: filtro e busca ---------- */
+(function cardapio() {
+  const tabs = [...document.querySelectorAll('.menu-tab')];
+  const busca = document.getElementById('busca');
+  if (!busca) return;
+  const grupos = [...document.querySelectorAll('.grupo')];
+  const vazio = document.querySelector('[data-vazio]');
+  const limpo = t => t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  let cat = 'todos';
+  function aplicar(animar) {
+    const q = limpo(busca.value.trim());
+    let n = 0;
+    const visiveis = [];
+    grupos.forEach(g => {
+      let no = 0;
+      g.querySelectorAll('.menu-card').forEach(c => {
+        const ok = (cat === 'todos' || cat === g.dataset.grupo) && limpo(c.dataset.busca).includes(q);
+        c.classList.toggle('is-hidden', !ok);
+        if (ok) { no++; visiveis.push(c); }
+      });
+      g.hidden = !no; n += no;
     });
-  });
-});
+    vazio.hidden = n > 0;
+    if (hasGSAP && !reduceMotion) {
+      gsap.killTweensOf('.menu-card');
+      if (animar) gsap.fromTo(visiveis, { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.5, stagger: 0.04, ease: 'expo.out', clearProps: 'all' });
+      else gsap.set(visiveis, { clearProps: 'all' });
+      ScrollTrigger.refresh();
+    }
+  }
+  function escolher(c) {
+    cat = c;
+    tabs.forEach(t => { const on = t.dataset.category === c; t.classList.toggle('active', on); t.setAttribute('aria-pressed', String(on)); });
+    aplicar(true);
+    const alvo = document.querySelector('.cardapio');
+    if (alvo.getBoundingClientRect().top < 0) scrollToTarget('.cardapio');
+  }
+  tabs.forEach(t => t.addEventListener('click', () => escolher(t.dataset.category)));
+  busca.addEventListener('input', () => aplicar(false));
+  document.querySelector('[data-limpar]').addEventListener('click', () => { busca.value = ''; escolher('todos'); });
+})();
 
 /* ---------- Brasas subindo no hero (canvas) ---------- */
 function embers() {
@@ -171,8 +169,6 @@ if (!hasGSAP || reduceMotion) {
   root.classList.remove('anim');
   window.__animReady = true;
   window.addEventListener('scroll', () => onScroll(window.scrollY), { passive: true });
-  const io = new IntersectionObserver(es => es.forEach(en => en.isIntersecting && setActive(en.target.id)), { rootMargin: '-45% 0px -45% 0px' });
-  document.querySelectorAll('section[id]').forEach(s => io.observe(s));
   document.querySelectorAll('[data-count]').forEach(el => { el.textContent = el.dataset.count; });
 } else {
   init();
@@ -197,15 +193,11 @@ function init() {
 
   const fontsReady = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
   fontsReady.then(() => {
-    heroIntro();
-    featurePin();
+    window.__animReady = true;
+    if (document.querySelector('.hero')) heroIntro();
+    if (document.querySelector('.feature-pin')) featurePin();
+    if (document.querySelector('.montagem')) montagem();
     scrollAnimations();
-    document.querySelectorAll('section[id]').forEach(section => {
-      ScrollTrigger.create({
-        trigger: section, start: 'top 50%', end: 'bottom 50%',
-        onToggle: self => self.isActive && setActive(section.id)
-      });
-    });
     ScrollTrigger.refresh();
   });
 
@@ -247,7 +239,18 @@ function featurePin() {
       .from('.feature-kicker', { y: 40, autoAlpha: 0, duration: 0.3 }, 0.6)
       .from('.feature-title', { y: 60, autoAlpha: 0, duration: 0.3 }, 0.68)
       .from('.feature-desc', { y: 40, autoAlpha: 0, duration: 0.3 }, 0.76)
-      .from('.feature-text .btn-primary', { y: 30, autoAlpha: 0, duration: 0.3 }, 0.84);
+      .from('.feature-text .btn-primary', { y: 30, autoAlpha: 0, duration: 0.16 }, 0.84);
+  });
+}
+
+/* ---------- O burger se monta conforme a rolagem ---------- */
+function montagem() {
+  const itens = gsap.utils.toArray('.camadas li');
+  gsap.set(itens, { opacity: 0.35 });
+  itens.forEach(li => {
+    const peca = document.querySelector(`.montagem [data-c="${li.dataset.camada}"]`);
+    gsap.fromTo(peca, { y: -190, autoAlpha: 0 }, { y: 0, autoAlpha: 1, ease: 'power2.in', scrollTrigger: { trigger: li, start: 'top 82%', end: 'top 50%', scrub: 0.4 } });
+    ScrollTrigger.create({ trigger: li, start: 'top 68%', end: 'bottom 40%', onToggle: st => gsap.to(li, { opacity: st.isActive ? 1 : 0.35, duration: 0.3 }) });
   });
 }
 
@@ -264,8 +267,8 @@ function scrollAnimations() {
   });
 
   // Parallax nas imagens
-  gsap.to('.about-image img', { yPercent: -15, ease: 'none', scrollTrigger: { trigger: '.about-image', start: 'top bottom', end: 'bottom top', scrub: true } });
-  gsap.to('.contact-bg', { yPercent: 12, ease: 'none', scrollTrigger: { trigger: '.contact-box', start: 'top bottom', end: 'bottom top', scrub: true } });
+  if (document.querySelector('.about-image')) gsap.to('.about-image img', { yPercent: -15, ease: 'none', scrollTrigger: { trigger: '.about-image', start: 'top bottom', end: 'bottom top', scrub: true } });
+  if (document.querySelector('.contact-box')) gsap.to('.contact-bg', { yPercent: 12, ease: 'none', scrollTrigger: { trigger: '.contact-box', start: 'top bottom', end: 'bottom top', scrub: true } });
 
   // Contadores
   gsap.utils.toArray('[data-count]').forEach(el => {
@@ -274,7 +277,7 @@ function scrollAnimations() {
   });
 
   // Título do contato
-  gsap.from('.split-contact', { yPercent: 110, duration: 1.3, stagger: 0.15, ease: 'expo.out', scrollTrigger: { trigger: '.contact-title', start: 'top 88%', once: true } });
+  if (document.querySelector('.contact-title')) gsap.from('.split-contact', { yPercent: 110, duration: 1.3, stagger: 0.15, ease: 'expo.out', scrollTrigger: { trigger: '.contact-title', start: 'top 88%', once: true } });
 }
 
 /* ---------- Botões magnéticos ---------- */
@@ -290,3 +293,6 @@ function magnetic() {
     btn.addEventListener('mouseleave', () => { xTo(0); yTo(0); });
   });
 }
+
+window.CarlitoRolagem = { parar() { if (lenis) lenis.stop(); }, voltar() { if (lenis) lenis.start(); } };
+root.classList.add('nav-visivel');

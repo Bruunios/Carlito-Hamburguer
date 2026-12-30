@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>A casa | Carlito Hamburguer</title>
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="robots" content="noindex">
+  <meta name="description" content="Como o Carlito Clássico é montado, camada por camada, e o que a casa leva a sério: ingrediente fresco e preparo na hora.">
+  <meta name="theme-color" content="#0d0d0d">
+  <meta property="og:title" content="A casa | Carlito Hamburguer">
+  <meta property="og:description" content="Como o Carlito Clássico é montado, camada por camada, e o que a casa leva a sério: ingrediente fresco e preparo na hora.">
+  <meta property="og:image" content="https://bruunios.github.io/Carlito-Hamburguer/foto/hero_burger.webp">
+  <link rel="icon" type="image/png" href="foto/favicon.png">
+  <link rel="preload" as="font" type="font/woff2" href="fonts/oswald-latin-700-normal.woff2" crossorigin>
+  
+  <link rel="stylesheet" href="css/fontes.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/completo.css">
+  <script src="js/inicio.js"></script>
+</head>
+<body class="p-casa">
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<div class="grain" aria-hidden="true"></div>
+<div class="scroll-progress" aria-hidden="true"></div>
+<header class="navbar" id="navbar">
+  <div class="container nav-inner">
+    <a href="index.html" class="nav-logo-link" aria-label="Carlito Hamburguer, início"><img src="foto/logo2.webp" alt="" class="navbar-logo" width="600" height="385"></a>
+    <nav class="nav-menu" id="nav-menu" aria-label="Principal"><ul class="nav-links"><li><a href="index.html">Início</a></li><li><a href="cardapio.html">Cardápio</a></li><li><a href="casa.html" class=active aria-current=page>A casa</a></li><li><a href="entrega.html">Entrega e contato</a></li></ul></nav>
+    <div class="nav-acoes">
+      <button class="btn-sacola" type="button" data-abrir-sacola aria-label="Abrir sacola"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8h12l1 13H5L6 8Z"/><path d="M9 10V6a3 3 0 0 1 6 0v4"/></svg><span class="sacola-txt">Sacola</span><b class="sacola-num" hidden>0</b></button>
+      <button class="menu-toggle" id="menu-toggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav-menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+<main id="conteudo">
+
+<header class="topo topo-casa"><img src="foto/smash_burger.webp" alt="" width="900" height="900" class="topo-img"><div class="container"><h1>Hambúrguer artesanal, feito na hora</h1><p>Nascemos da paixão por hambúrguer de verdade. Cada receita é feita com carinho, com ingredientes frescos escolhidos todos os dias.</p></div></header>
+<section class="monta"><div class="container"><h2>O Clássico, camada por camada</h2><div class="monta-grid"><div class="monta-fixo"><svg class="montagem" viewBox="0 0 560 520" role="img" aria-label="Carlito Clássico em camadas"><ellipse cx="280" cy="470" rx="215" ry="18" fill="#000" opacity=".5"/>
+<g data-c="pao-base"><path d="M90 400h380v22q0 42-48 42H138q-48 0-48-42Z" fill="#b8692a"/><path d="M90 400h380v12H90Z" fill="#f0cf96"/></g>
+<g data-c="molho"><path d="M96 386h368q10 0 8 10t-22 8q-10 24-20 0h-70q-9 34-20 0H214q-10 22-20 0H108q-18 0-20-8t8-10Z" fill="#e08a3c"/></g>
+<g data-c="alface"><path d="M78 366q20-22 40 0t40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 44 0q8 22-18 24-20 14-40 0-20 14-40 0-20 14-40 0-20 14-40 0-20 14-40 0-20 14-40 0-20 14-40 0-20 14-40 0-20 14-40 0-24 0-26-24Z" fill="#5d9b34"/><path d="M84 366q18-18 36 0t40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 38 0" fill="none" stroke="#9ccc58" stroke-width="6" stroke-linecap="round"/></g>
+<g data-c="tomate"><rect x="104" y="334" width="168" height="24" rx="12" fill="#c5301f"/><rect x="288" y="334" width="168" height="24" rx="12" fill="#c5301f"/><path d="M122 342h132M306 342h132" stroke="#ef7a5c" stroke-width="5" stroke-linecap="round"/></g>
+<g data-c="cebola"><path d="M112 326q38-20 76 0M206 326q38-20 76 0M298 326q38-20 76 0M384 326q34-20 68 0" fill="none" stroke="#8d3a78" stroke-width="11" stroke-linecap="round"/><path d="M118 322q32-14 64 0M212 322q32-14 64 0M304 322q32-14 64 0M390 322q28-14 56 0" fill="none" stroke="#e9c4de" stroke-width="4" stroke-linecap="round"/></g>
+<g data-c="carne"><path d="M88 278q0-28 30-28h324q30 0 30 28v10q0 28-30 28H118q-30 0-30-28Z" fill="#4a2616"/><path d="M104 266q20-10 44-6t60-2 70 4 66-4 60 4 48 0" fill="none" stroke="#7a4427" stroke-width="7" stroke-linecap="round"/><g fill="#2d150b"><circle cx="150" cy="292" r="6"/><circle cx="222" cy="284" r="5"/><circle cx="300" cy="296" r="7"/><circle cx="372" cy="284" r="5"/><circle cx="426" cy="294" r="6"/></g></g>
+<g data-c="queijo"><path d="M84 238h392l-14 16h-54l-22 40q-7 10-14 0l-22-40H226l-16 28q-7 10-14 0l-18-28h-80Z" fill="#f2a71b"/><path d="M84 238h392l-6 7H90Z" fill="#ffd15c"/></g>
+<g data-c="pao-topo"><path d="M88 232q-4-138 192-138t192 138q0 8-10 8H98q-10 0-10-8Z" fill="#c8752f"/><path d="M130 168q32-52 118-56" fill="none" stroke="#eeb06a" stroke-width="13" stroke-linecap="round" opacity=".75"/><g fill="#f6e2b5"><ellipse cx="205" cy="140" rx="8" ry="4.500" transform="rotate(-24 205 140)"/><ellipse cx="262" cy="118" rx="8" ry="4.500"/><ellipse cx="322" cy="126" rx="8" ry="4.500" transform="rotate(18 322 126)"/><ellipse cx="290" cy="156" rx="8" ry="4.500" transform="rotate(-10 290 156)"/><ellipse cx="368" cy="154" rx="8" ry="4.500" transform="rotate(30 368 154)"/><ellipse cx="236" cy="176" rx="8" ry="4.500" transform="rotate(12 236 176)"/><ellipse cx="346" cy="188" rx="8" ry="4.500" transform="rotate(-18 346 188)"/><ellipse cx="410" cy="190" rx="8" ry="4.500" transform="rotate(34 410 190)"/><ellipse cx="160" cy="194" rx="8" ry="4.500" transform="rotate(-34 160 194)"/></g></g></svg></div><ol class="camadas"><li data-camada="pao-base"><h3>Pão brioche</h3><p>A base macia segura tudo sem desmanchar.</p></li><li data-camada="molho"><h3>Molho especial</h3><p>O molho da casa.</p></li><li data-camada="alface"><h3>Alface</h3><p>Fresca e crocante.</p></li><li data-camada="tomate"><h3>Tomate</h3><p>Em fatias.</p></li><li data-camada="cebola"><h3>Cebola roxa</h3><p>Em rodelas finas.</p></li><li data-camada="carne"><h3>180g de carne bovina</h3><p>Feita na hora.</p></li><li data-camada="queijo"><h3>Cheddar</h3><p>Derretido por cima da carne.</p></li><li data-camada="pao-topo"><h3>E o pão de cima</h3><p>Carlito Clássico pronto.</p></li></ol></div>
+<div class="monta-fim"><p>Agora é só dar a mordida.</p><button type="button" class="btn-primary" data-add="classico">Adicionar o Clássico por R$ 28,90</button></div></div></section>
+<section class="about-section"><div class="container about-grid"><div class="about-image" data-reveal><img src="foto/veggie_burger.webp" alt="Veggie Carlito com guacamole" width="900" height="900" loading="lazy"></div><div class="about-content"><h2 data-reveal>Também tem para quem não come carne</h2><p data-reveal>O Veggie Carlito é um hambúrguer de grão-de-bico com guacamole, rúcula, tomate seco e maionese de ervas.</p><div data-reveal><button type="button" class="btn-primary" data-add="veggie">Adicionar o Veggie por R$ 29,90</button></div>
+<div class="stats"><div class="stat"><span class="stat-num"><span data-count="40">40</span><small>min</small></span><span class="stat-label">tempo médio de entrega</span></div><div class="stat"><span class="stat-num"><span data-count="5">5</span><small>km</small></span><span class="stat-label">de entrega grátis</span></div><div class="stat"><span class="stat-num"><span data-count="100">100</span><small>%</small></span><span class="stat-label">artesanal</span></div></div></div></div></section>
+<section class="contact-section"><div class="container"><div class="contact-box"><img src="foto/combo_burger.webp" alt="" class="contact-bg" width="900" height="900" loading="lazy">
+<div class="contact-inner"><h2 class="contact-title"><span class="line"><span class="split-contact">Bateu a fome?</span></span><span class="line"><span class="split-contact gold">A gente resolve.</span></span></h2>
+<p data-reveal>Monte a sacola aqui e mande tudo pronto no WhatsApp.</p><div class="contact-buttons" data-reveal><a href="cardapio.html" class="btn-primary magnetic">Montar meu pedido</a><a href="https://www.instagram.com/carlitohamburguer/" target="_blank" rel="noopener noreferrer" class="btn-secondary">Ver o Instagram</a></div></div></div></div></section>
+</main>
+<footer class="footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand"><img src="foto/logo2.webp" alt="Carlito Hamburguer" class="footer-logo" width="600" height="385" loading="lazy"><p>Hambúrgueres artesanais feitos na hora, na Vila Sofia.</p></div>
+      <div class="footer-col"><h2>Páginas</h2><ul><li><a href="index.html">Início</a></li><li><a href="cardapio.html">Cardápio</a></li><li><a href="casa.html">A casa</a></li><li><a href="entrega.html">Entrega e contato</a></li></ul></div>
+      <div class="footer-col"><h2>Contato</h2><ul><li><a href="tel:+5511932399613">(11) 93239-9613</a></li><li><a href="https://wa.me/5511932399613" target="_blank" rel="noopener noreferrer">WhatsApp</a></li><li><a href="https://www.instagram.com/carlitohamburguer/" target="_blank" rel="noopener noreferrer">Instagram</a></li><li><a href="https://www.google.com/maps/search/?api=1&query=R.+S%C3%B3crates%2C+520+-+Vila+Sofia%2C+S%C3%A3o+Paulo" target="_blank" rel="noopener noreferrer">R. Sócrates, 520</a></li></ul></div>
+      <div class="footer-col"><h2>Horários</h2><ul><li>Domingo a quinta: 11h às 23h</li><li>Sexta e sábado: 11h à meia-noite</li><li class="open-status" data-status></li></ul></div>
+    </div>
+    <p class="aviso-demo">Demonstração feita por <a href="https://bruunios.com.br" target="_blank" rel="noopener noreferrer">Bruno Cicero</a>. Não é o site oficial do Carlito Hamburguer.</p>
+  </div>
+</footer>
+<button class="barra-sacola" type="button" data-abrir-sacola hidden><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8h12l1 13H5L6 8Z"/><path d="M9 10V6a3 3 0 0 1 6 0v4"/></svg><span data-barra-txt></span><strong data-barra-total></strong></button>
+
+<dialog class="gaveta" id="sacola" aria-labelledby="sacola-t">
+  <div class="gaveta-topo"><h2 id="sacola-t">Sua sacola</h2><button type="button" class="fechar" data-fechar aria-label="Fechar sacola"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div>
+  <div class="gaveta-lista" data-lista data-lenis-prevent></div>
+  <div class="gaveta-pe" data-pe hidden><p class="linha-total"><span>Total dos itens</span><strong data-total></strong></p><a class="btn-primary" href="pedido.html">Continuar o pedido</a><button type="button" class="btn-texto" data-fechar>Escolher mais itens</button></div>
+</dialog>
+<dialog class="detalhe" id="detalhe" aria-labelledby="det-nome">
+  <button type="button" class="fechar" data-fechar aria-label="Fechar detalhes"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
+  <div class="det-foto" data-det-foto></div>
+  <form class="det-corpo" method="dialog" data-det-form data-lenis-prevent>
+    <h2 id="det-nome"></h2><p data-det-desc></p>
+    <fieldset data-det-opcoes hidden><legend>Sabor do milkshake</legend><div class="opcoes"></div></fieldset>
+    <label for="det-obs">Alguma observação?</label><input id="det-obs" maxlength="100" autocomplete="off" placeholder="Ex.: sem cebola">
+    <div class="det-pe"><div class="qtd"><button type="button" data-q="-1" aria-label="Diminuir quantidade">−</button><output data-det-qtd>1</output><button type="button" data-q="1" aria-label="Aumentar quantidade">+</button></div><button class="btn-primary" type="submit">Adicionar <span data-det-total></span></button></div>
+  </form>
+</dialog>
+<div class="aviso" role="status" aria-live="polite"></div>
+<script src="js/vendor/gsap.min.js" defer></script>
+<script src="js/vendor/ScrollTrigger.min.js" defer></script>
+<script src="js/vendor/SplitText.min.js" defer></script>
+<script src="js/vendor/lenis.min.js" defer></script>
+<script src="js/cardapio-dados.js" defer></script>
+<script src="js/site.js" defer></script>
+<script src="js/sacola.js" defer></script>
+</body>
+</html>

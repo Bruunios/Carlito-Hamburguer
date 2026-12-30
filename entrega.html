@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Entrega, horários e contato | Carlito Hamburguer</title>
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="robots" content="noindex">
+  <meta name="description" content="Entrega grátis em até 5 km, horários de cada dia, endereço na Vila Sofia e WhatsApp do Carlito.">
+  <meta name="theme-color" content="#0d0d0d">
+  <meta property="og:title" content="Entrega, horários e contato | Carlito Hamburguer">
+  <meta property="og:description" content="Entrega grátis em até 5 km, horários de cada dia, endereço na Vila Sofia e WhatsApp do Carlito.">
+  <meta property="og:image" content="https://bruunios.github.io/Carlito-Hamburguer/foto/hero_burger.webp">
+  <link rel="icon" type="image/png" href="foto/favicon.png">
+  <link rel="preload" as="font" type="font/woff2" href="fonts/oswald-latin-700-normal.woff2" crossorigin>
+  
+  <link rel="stylesheet" href="css/fontes.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/completo.css">
+  <script src="js/inicio.js"></script>
+</head>
+<body class="p-entrega">
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<div class="grain" aria-hidden="true"></div>
+<div class="scroll-progress" aria-hidden="true"></div>
+<header class="navbar" id="navbar">
+  <div class="container nav-inner">
+    <a href="index.html" class="nav-logo-link" aria-label="Carlito Hamburguer, início"><img src="foto/logo2.webp" alt="" class="navbar-logo" width="600" height="385"></a>
+    <nav class="nav-menu" id="nav-menu" aria-label="Principal"><ul class="nav-links"><li><a href="index.html">Início</a></li><li><a href="cardapio.html">Cardápio</a></li><li><a href="casa.html">A casa</a></li><li><a href="entrega.html" class=active aria-current=page>Entrega e contato</a></li></ul></nav>
+    <div class="nav-acoes">
+      <button class="btn-sacola" type="button" data-abrir-sacola aria-label="Abrir sacola"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8h12l1 13H5L6 8Z"/><path d="M9 10V6a3 3 0 0 1 6 0v4"/></svg><span class="sacola-txt">Sacola</span><b class="sacola-num" hidden>0</b></button>
+      <button class="menu-toggle" id="menu-toggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav-menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+<main id="conteudo">
+
+<header class="topo"><div class="container"><h1>Entrega e contato</h1><p class="status-g open-status" data-status></p></div></header>
+<section class="onde"><div class="container onde-grid">
+ <div class="onde-info"><h2>Entrega grátis em até 5 km</h2><p>Seu pedido chega em cerca de 40 minutos. Mais longe que isso? Chame no WhatsApp e a gente vê se consegue.</p>
+ <address><strong>R. Sócrates, 520</strong><br>Vila Sofia, São Paulo, SP<br><a href="tel:+5511932399613">(11) 93239-9613</a></address>
+ <div class="onde-botoes"><a class="btn-whatsapp" href="https://wa.me/5511932399613?text=Ol%C3%A1%2C%20Carlito!%20Tenho%20uma%20d%C3%BAvida." target="_blank" rel="noopener noreferrer"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.7-.7 2-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3ZM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 1 1 12 21.8Zm0-21.6A11.8 11.8 0 0 0 1.9 18L.2 24l6.1-1.6A11.8 11.8 0 1 0 12 .2Z"/></svg> Tirar uma dúvida</a><a class="btn-secondary" href="https://www.google.com/maps/search/?api=1&query=R.+S%C3%B3crates%2C+520+-+Vila+Sofia%2C+S%C3%A3o+Paulo" target="_blank" rel="noopener noreferrer">Abrir no mapa</a></div></div>
+ <div class="raio" aria-hidden="true"><svg viewBox="0 0 480 480"><g fill="none" stroke="#d4a853"><circle cx="240" cy="240" r="215" stroke-opacity=".9" stroke-width="2" stroke-dasharray="6 9"/><circle cx="240" cy="240" r="145" stroke-opacity=".3"/><circle cx="240" cy="240" r="75" stroke-opacity=".3"/></g><g stroke="#f5f1ea" stroke-opacity=".12" stroke-width="7" fill="none" stroke-linecap="round"><path d="M52 150Q200 190 300 120T430 150M40 290Q170 250 250 300T440 300M150 48Q170 200 130 300T170 430M320 42Q290 170 340 270T300 436"/></g><circle class="pulso" cx="240" cy="240" r="30" fill="#c62828" opacity=".35"/><path d="M240 262c-18-20-28-34-28-48a28 28 0 0 1 56 0c0 14-10 28-28 48Z" fill="#e53935"/><circle cx="240" cy="213" r="10" fill="#fff"/><text x="240" y="50" text-anchor="middle" fill="#e8c97a" font-family="Oswald" font-size="22">5 km</text></svg></div>
+</div></section>
+<section class="horas"><div class="container horas-grid"><div><h2>Horários</h2><table><tr data-dia="0"><th scope="row">Domingo</th><td>11h às 23h</td></tr><tr data-dia="1"><th scope="row">Segunda</th><td>11h às 23h</td></tr><tr data-dia="2"><th scope="row">Terça</th><td>11h às 23h</td></tr><tr data-dia="3"><th scope="row">Quarta</th><td>11h às 23h</td></tr><tr data-dia="4"><th scope="row">Quinta</th><td>11h às 23h</td></tr><tr data-dia="5"><th scope="row">Sexta</th><td>11h à meia-noite</td></tr><tr data-dia="6"><th scope="row">Sábado</th><td>11h à meia-noite</td></tr></table></div><div><h2>Dúvidas comuns</h2><details open><summary>Como faço o pedido?</summary><p>Escolha os itens no cardápio, abra a sacola e continue. No fim, o site abre o WhatsApp com o pedido já escrito. Você só envia, e a equipe confirma.</p></details><details><summary>A entrega é grátis?</summary><p>Sim, em um raio de 5 km do restaurante. Se você estiver mais longe, pergunte pelo WhatsApp antes de pedir.</p></details><details><summary>Quanto tempo demora?</summary><p>O tempo médio de entrega é de 40 minutos.</p></details><details><summary>Posso tirar um ingrediente?</summary><p>Pode. Toque na foto do item e escreva na observação, por exemplo “sem cebola”.</p></details><details><summary>Tem opção sem carne?</summary><p>Tem o Veggie Carlito, de grão-de-bico. Se você tem alergia, avise pelo WhatsApp antes de fazer o pedido.</p></details></div></div></section>
+</main>
+<footer class="footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand"><img src="foto/logo2.webp" alt="Carlito Hamburguer" class="footer-logo" width="600" height="385" loading="lazy"><p>Hambúrgueres artesanais feitos na hora, na Vila Sofia.</p></div>
+      <div class="footer-col"><h2>Páginas</h2><ul><li><a href="index.html">Início</a></li><li><a href="cardapio.html">Cardápio</a></li><li><a href="casa.html">A casa</a></li><li><a href="entrega.html">Entrega e contato</a></li></ul></div>
+      <div class="footer-col"><h2>Contato</h2><ul><li><a href="tel:+5511932399613">(11) 93239-9613</a></li><li><a href="https://wa.me/5511932399613" target="_blank" rel="noopener noreferrer">WhatsApp</a></li><li><a href="https://www.instagram.com/carlitohamburguer/" target="_blank" rel="noopener noreferrer">Instagram</a></li><li><a href="https://www.google.com/maps/search/?api=1&query=R.+S%C3%B3crates%2C+520+-+Vila+Sofia%2C+S%C3%A3o+Paulo" target="_blank" rel="noopener noreferrer">R. Sócrates, 520</a></li></ul></div>
+      <div class="footer-col"><h2>Horários</h2><ul><li>Domingo a quinta: 11h às 23h</li><li>Sexta e sábado: 11h à meia-noite</li><li class="open-status" data-status></li></ul></div>
+    </div>
+    <p class="aviso-demo">Demonstração feita por <a href="https://bruunios.com.br" target="_blank" rel="noopener noreferrer">Bruno Cicero</a>. Não é o site oficial do Carlito Hamburguer.</p>
+  </div>
+</footer>
+<button class="barra-sacola" type="button" data-abrir-sacola hidden><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8h12l1 13H5L6 8Z"/><path d="M9 10V6a3 3 0 0 1 6 0v4"/></svg><span data-barra-txt></span><strong data-barra-total></strong></button>
+
+<dialog class="gaveta" id="sacola" aria-labelledby="sacola-t">
+  <div class="gaveta-topo"><h2 id="sacola-t">Sua sacola</h2><button type="button" class="fechar" data-fechar aria-label="Fechar sacola"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div>
+  <div class="gaveta-lista" data-lista data-lenis-prevent></div>
+  <div class="gaveta-pe" data-pe hidden><p class="linha-total"><span>Total dos itens</span><strong data-total></strong></p><a class="btn-primary" href="pedido.html">Continuar o pedido</a><button type="button" class="btn-texto" data-fechar>Escolher mais itens</button></div>
+</dialog>
+<dialog class="detalhe" id="detalhe" aria-labelledby="det-nome">
+  <button type="button" class="fechar" data-fechar aria-label="Fechar detalhes"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
+  <div class="det-foto" data-det-foto></div>
+  <form class="det-corpo" method="dialog" data-det-form data-lenis-prevent>
+    <h2 id="det-nome"></h2><p data-det-desc></p>
+    <fieldset data-det-opcoes hidden><legend>Sabor do milkshake</legend><div class="opcoes"></div></fieldset>
+    <label for="det-obs">Alguma observação?</label><input id="det-obs" maxlength="100" autocomplete="off" placeholder="Ex.: sem cebola">
+    <div class="det-pe"><div class="qtd"><button type="button" data-q="-1" aria-label="Diminuir quantidade">−</button><output data-det-qtd>1</output><button type="button" data-q="1" aria-label="Aumentar quantidade">+</button></div><button class="btn-primary" type="submit">Adicionar <span data-det-total></span></button></div>
+  </form>
+</dialog>
+<div class="aviso" role="status" aria-live="polite"></div>
+<script src="js/vendor/gsap.min.js" defer></script>
+<script src="js/vendor/ScrollTrigger.min.js" defer></script>
+<script src="js/vendor/SplitText.min.js" defer></script>
+<script src="js/vendor/lenis.min.js" defer></script>
+<script src="js/cardapio-dados.js" defer></script>
+<script src="js/site.js" defer></script>
+<script src="js/sacola.js" defer></script>
+</body>
+</html>
